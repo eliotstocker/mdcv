@@ -21,6 +21,7 @@ if (opts.help) {
 const dir = path.resolve(opts.path);
 const outputDir = path.resolve(opts.output);
 const theme = opts.theme;
+const htmlOnly = opts.html;
 const debug = opts.debug;
 const scaling = opts.scale;
 
@@ -241,7 +242,8 @@ function startServer(templatePath, importsPath, contentPath) {
                         const address = d.toString().split('http://')[1];
 
                         if(!debug) {
-                            generate(address)
+                            const outputTask = htmlOnly ? generateHtml(tmpPublic) : generate(address);
+                            outputTask
                                 .then(() => deleteTempDirectories([
                                     templatePath,
                                     contentPath,
@@ -301,6 +303,49 @@ function generate(address) {
             )
         )
         .then(() => console.log(`${chalk.greenBright('Puppeteer |')} PDF saved`))
+}
+
+const MIME_TYPES = {
+    '.png': 'image/png',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif',
+    '.webp': 'image/webp',
+    '.svg': 'image/svg+xml'
+};
+
+async function generateHtml(publicDir) {
+    console.log(`${chalk.greenBright('HTML |')} Generating single-file HTML...`);
+    let html = await fs.promises.readFile(path.join(publicDir, 'index.html'), 'utf8');
+
+    // Inline local stylesheets
+    const linkMatches = [...html.matchAll(/<link\b[^>]*href="([^"]+\.css)"[^>]*\/?>/gi)];
+    for (const [tag, href] of linkMatches) {
+        if (/^(https?:)?\/\//i.test(href)) continue;
+        const cssPath = path.join(publicDir, href.replace(/^\/+/, ''));
+        if (await fs.pathExists(cssPath)) {
+            const css = await fs.promises.readFile(cssPath, 'utf8');
+            html = html.replace(tag, () => `<style>\n${css}\n</style>`);
+        }
+    }
+
+    // Inline local images as base64 data URIs
+    const imgMatches = [...html.matchAll(/(<img\b[^>]*\bsrc=")([^"]+)("[^>]*>)/gi)];
+    for (const [full, prefix, src, suffix] of imgMatches) {
+        if (/^(https?:|data:)/i.test(src)) continue;
+        const imgPath = path.join(publicDir, src.replace(/^\/+/, ''));
+        if (await fs.pathExists(imgPath)) {
+            const ext = path.extname(imgPath).toLowerCase();
+            const mime = MIME_TYPES[ext] || 'application/octet-stream';
+            const data = await fs.promises.readFile(imgPath);
+            html = html.replace(full, () => `${prefix}data:${mime};base64,${data.toString('base64')}${suffix}`);
+        }
+    }
+
+    await fs.ensureDir(outputDir);
+    const outPath = path.join(outputDir, 'cv.html');
+    await fs.promises.writeFile(outPath, html, 'utf8');
+    console.log(`${chalk.greenBright('HTML |')} Single-file HTML saved to ${outPath}`);
 }
 
 checkRequiredFilesPromise()
