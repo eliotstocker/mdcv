@@ -450,22 +450,22 @@ footer p {
     }
 
     @keyframes vibestackr-cursor-blink {
-        0%, 100% { opacity: 0.7; }
-        50% { opacity: 0.15; }
+        0%, 100% { opacity: 0.8; }
+        50% { opacity: 0; }
     }
 
     @keyframes vibestackr-title-enter {
         0% {
             opacity: 0;
-            transform: translate(calc(50vw - 50% - 40px), calc(46vh - 50%)) scale(1.06);
+            transform: translate(calc(min(50vw, 520px) - 50% - 40px), calc(46vh - 50%)) scale(1.06);
         }
         22% {
             opacity: 1;
-            transform: translate(calc(50vw - 50% - 40px), calc(46vh - 50%)) scale(1.06);
+            transform: translate(calc(min(50vw, 520px) - 50% - 40px), calc(46vh - 50%)) scale(1.06);
         }
         42% {
             opacity: 1;
-            transform: translate(calc(50vw - 50% - 40px), calc(46vh - 50%)) scale(1.06);
+            transform: translate(calc(min(50vw, 520px) - 50% - 40px), calc(46vh - 50%)) scale(1.06);
         }
         100% {
             opacity: 1;
@@ -476,15 +476,15 @@ footer p {
     @keyframes vibestackr-avatar-enter {
         0% {
             opacity: 0;
-            transform: translate(calc(-50vw + 50% + 40px), calc(46vh - 100% - 54px)) scale(1.12);
+            transform: translate(calc(max(-50vw, -520px) + 50% + 40px), calc(46vh - 100% - 54px)) scale(1.12);
         }
         22% {
             opacity: 1;
-            transform: translate(calc(-50vw + 50% + 40px), calc(46vh - 100% - 54px)) scale(1.12);
+            transform: translate(calc(max(-50vw, -520px) + 50% + 40px), calc(46vh - 100% - 54px)) scale(1.12);
         }
         42% {
             opacity: 1;
-            transform: translate(calc(-50vw + 50% + 40px), calc(46vh - 100% - 54px)) scale(1.12);
+            transform: translate(calc(max(-50vw, -520px) + 50% + 40px), calc(46vh - 100% - 54px)) scale(1.12);
         }
         100% {
             opacity: 1;
@@ -532,7 +532,22 @@ footer p {
     main .employment:nth-child(4) { animation-delay: 1.68s; }
     main .employment:nth-child(5) { animation-delay: 1.76s; }
 
+    header {
+        max-width: 1040px;
+        margin: 0 auto;
+    }
+
+    main {
+        max-width: 1040px;
+        width: 100%;
+        margin: 0 auto;
+    }
+
     footer {
+        max-width: 1040px;
+        width: 100%;
+        margin: 0 auto;
+        box-sizing: border-box;
         animation: vibestackr-fade-in 0.7s ease-out 1.65s both;
     }
 
@@ -545,7 +560,7 @@ footer p {
         margin-left: 8px;
         vertical-align: -0.06em;
         border-radius: 1px;
-        animation: vibestackr-cursor-blink 1.8s ease-in-out infinite;
+        animation: vibestackr-cursor-blink 1.15s steps(2, jump-none) infinite;
     }
 
     a {
