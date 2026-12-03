@@ -16,6 +16,15 @@
             </div>
             <img class="profileImage" src="profile.jpg" alt="Profile Image"/>
         </header>
+        <div class="printRunningHeader" aria-hidden="true">
+            <sergey-import src="title" as="markdown" />
+        </div>
+        <table class="printLayoutTable">
+            <thead>
+                <tr><td class="printSpacerCell"><div class="printSpacer"></div></td></tr>
+            </thead>
+            <tbody>
+                <tr><td class="printBodyCell">
         <main>
             <div class="sidebar">
                 <div class="sidebarContent">
@@ -33,6 +42,9 @@
                 </div>
             </div>
         </main>
+                </td></tr>
+            </tbody>
+        </table>
         <footer>
             <sergey-import src="footer" as="markdown" />
             <div class="generatorMark">Created With <a href="https://github.com/eliotstocker/mdcv">MDCV</a></div>

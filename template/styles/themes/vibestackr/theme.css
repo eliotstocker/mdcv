@@ -388,6 +388,55 @@ footer p {
     font-size: 0.72rem;
 }
 
+@media print {
+    header {
+        position: relative;
+        z-index: 10;
+        background: var(--bg);
+        margin-bottom: -76px;
+    }
+
+    .printRunningHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 76px;
+        padding: 16px 40px 0;
+        box-sizing: border-box;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        z-index: 1;
+    }
+
+    .printRunningHeader h1 {
+        margin: 0;
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: -0.015em;
+        background: linear-gradient(90deg, var(--gradient-from), var(--gradient-to));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+
+    .printRunningHeader h2 {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-weight: 400;
+        font-size: 0.76rem;
+        color: var(--muted);
+    }
+
+    .printSpacer {
+        display: block;
+        height: 76px;
+    }
+}
+
 @media (max-width: 720px) {
     header {
         flex-wrap: wrap;

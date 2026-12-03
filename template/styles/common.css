@@ -77,3 +77,20 @@ pb {
     opacity: 0.6;
     display: var(--generatorDisplay)
 }
+
+.printRunningHeader,
+.printSpacer {
+    display: none;
+}
+
+.printLayoutTable {
+    width: 100%;
+    border-collapse: collapse;
+    border: none;
+}
+
+.printSpacerCell,
+.printBodyCell {
+    padding: 0;
+    border: none;
+}

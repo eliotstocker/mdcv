@@ -83,8 +83,8 @@ main {
 
 main .sidebar {
     font-size: 15px;
-    max-width: 20%;
-    padding: 0 16px 200px 16px;
+    max-width: 24%;
+    padding: 0 16px 48px 16px;
     box-sizing: border-box;
     background-color: var(--secondaryBackground);
     box-shadow: var(--shadow3);
