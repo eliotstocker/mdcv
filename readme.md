@@ -22,7 +22,7 @@ mdcv
 | ------ | ---- | ------- | ----------- |
 | -p, --path | string | ./ | path to the root of your CV markdown files |
 | -o, --output | string | ./ | output director for CV PDF |
-| -t, --theme | string | material | theme to use for building cv, either the name of a built in theme, or path to an external theme, currently you may use `material` or `simple` |
+| -t, --theme | string | material | theme to use for building cv, either the name of a built in theme, or path to an external theme, currently you may use `material`, `simple`, or `vibestackr` |
 | --primaryColor | string | | the primary color to used for rendering the CV template, it is theme dependent how this is applied (if not set will default to theme colors) |
 | --secondaryColor | string | | the secondary color to used for rendering the CV template, it is theme dependent how this is applied (if not set will default to theme colors) |
 | -s, --scale | number | 0.7 | scale factor for rendering the document |
